@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JotaStore</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <a href="/" class="logo">JotaStore</a>
+
+            <nav class="nav">
+                <a href="#produtos">Produtos</a>
+                <a href="#clientes">Clientes</a>
+                <a href="#compras">Compras</a>
+                <a href="#relatorios">Relatórios</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h1>Bem-vindo ao JotaStore</h1>
+                <p>Encontre os produtos que você procura.</p>
+            </div>
+        </section>
+
+        <section id="produtos" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <h2>Produtos</h2>
+                        <p>Gerencie os produtos disponíveis.</p>
+                    </div>
+
+                    <button id="btn-novo-produto" class="btn btn-primary">
+                        Novo produto
+                    </button>
+                </div>
+
+                <div id="lista-produtos" class="produtos">
+                </div>
+            </div>
+        </section>
+
+        <div id="modal-produto" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="modal-titulo">Novo produto</h2>
+                    <button id="btn-fechar-modal" class="btn-fechar">
+                        &times;
+                    </button>
+                </div>
+
+                <form id="form-produto">
+                    <input type="hidden" id="produto-id">
+                    <div class="form-group">
+                        <label for="produto-nome">Nome</label>
+                        <input id="produto-nome" type="text" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="produto-descricao">Descrição</label>
+                        <textarea id="produto-descricao" rows="4"></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="produto-preco">Preço</label>
+                            <input id="produto-preco" type="number" step="0.01" min="0" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="produto-estoque">Estoque</label>
+                            <input id="produto-estoque" type="number" min="0" required>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" id="btn-cancelar" class="btn">
+                            Cancelar
+                        </button>
+
+                        <button type="submit" class="btn btn-primary">
+                            Salvar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <section id="clientes" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <h2>Clientes</h2>
+                        <p>Gerencie os clientes cadastrados.</p>
+                    </div>
+
+                    <button id="btn-novo-cliente" class="btn btn-primary">
+                        Novo cliente
+                    </button>
+                </div>
+
+                <div id="lista-clientes" class="clientes">
+                </div>
+            </div>
+        </section>
+
+        <div id="modal-cliente" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="modal-cliente-titulo">Novo cliente</h2>
+                    <button id="btn-fechar-modal-cliente" class="btn-fechar">
+                        &times;
+                    </button>
+                </div>
+
+                <form id="form-cliente">
+                    <input type="hidden" id="cliente-id">
+                    <div class="form-group">
+                        <label for="cliente-nome">Nome</label>
+                        <input id="cliente-nome"
+                               type="text"
+                               maxlength="30"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cliente-cep">CEP</label>
+                        <input id="cliente-cep"
+                               type="number"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cliente-rua">Rua</label>
+                        <input id="cliente-rua"
+                               type="text"
+                               maxlength="30"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cliente-numero">Número</label>
+                        <input id="cliente-numero"
+                               type="number"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cliente-telefone">Telefone</label>
+                        <input id="cliente-telefone"
+                               type="tel"
+                               maxlength="20">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cliente-email">E-mail</label>
+                        <input id="cliente-email"
+                               type="email"
+                               maxlength="30">
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button"
+                                id="btn-cancelar-cliente"
+                                class="btn">
+                            Cancelar
+                        </button>
+
+                        <button type="submit"
+                                class="btn btn-primary">
+                            Salvar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <section id="compras" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <h2>Compras</h2>
+                        <p>Visualize as compras realizadas.</p>
+                    </div>
+                </div>
+
+                <div id="lista-compras" class="compras">
+                </div>
+            </div>
+        </section>
+
+        <div id="modal-compra" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Realizar compra</h2>
+                    <button type="button"
+                            id="btn-fechar-modal-compra"
+                            class="btn-fechar">
+                        &times;
+                    </button>
+                </div>
+
+                <form id="form-compra">
+                    <input type="hidden" id="compra-produto-id">
+                    <div class="form-group">
+                        <label>Produto</label>
+                        <input id="compra-produto-nome" type="text" readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Preço</label>
+                        <input id="compra-produto-preco" type="text" readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="compra-cliente">Cliente</label>
+                        <select id="compra-cliente" required>
+                            <option value="">Selecione um cliente</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="compra-funcionario">Funcionário</label>
+                        <select id="compra-funcionario" required>
+                            <option value="">Selecione um funcionário</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="compra-data">Data da compra</label>
+                        <input id="compra-data" type="date" required>
+                    </div>
+
+                    <div class="form-action">
+                        <button type="submit" class="btn btn-primary">
+                            Finalizar compra
+                        </button>
+
+                        <button type="button" id="btn-cancelar-compra" class="btn">
+                            Cancelar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <section id="relatorios" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <h2>Relatórios</h2>
+                        <p>Consultas disponíveis no sistema.</p>
+                    </div>
+                </div>
+
+                <div class="relatorios-menu">
+                    <button class="btn" onclick="carregarRelatorio(1)">
+                        Clientes e e-mails
+                    </button>
+
+                    <button class="btn" onclick="carregarRelatorio(2)">
+                        Produtos e estoque
+                    </button>
+
+                    <button class="btn" onclick="carregarRelatorio(3)">
+                        Clientes e atendimentos
+                    </button>
+
+                    <button class="btn" onclick="carregarRelatorio(4)">
+                        Média salarial
+                    </button>
+
+                    <button class="btn" onclick="carregarRelatorio(5)">
+                        Produtos, preço e estoque
+                    </button>
+
+                    <button class="btn" onclick="carregarRelatorio(6)">
+                        Clientes e telefones
+                    </button>
+
+                    <button class="btn" onclick="carregarRelatorio(7)">
+                        Atendimento do cliente 1
+                    </button>
+
+                    <button class="btn" onclick="carregarRelatorio(8)">
+                        Estoque dos produtos
+                    </button>
+
+                    <button class="btn" onclick="carregarRelatorio(9)">
+                        Total gasto por cliente
+                    </button>
+
+                    <button class="btn" onclick="carregarRelatorio(10)">
+                        Produtos por funcionário
+                    </button>
+                </div>
+
+                <div id="resultado-relatorio" class="resultado-relatorio">
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 JotaStore</p>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
